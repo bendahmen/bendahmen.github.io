@@ -34,3 +34,8 @@
   path: pp410/class7-eitc-labor-supply.html
   image: ../img/teaching/eitc-labor-supply.svg
   description: "Labor supply responses to the EITC, Eissa and Liebman (1996) on TRA86 with diff-in-diff and triple differences, and Kleven's (2020) fifty-year reappraisal."
+- title: "Tax Design"
+  class: 9
+  path: pp410/class9-tax-design.html
+  image: ../img/teaching/tax-design.svg
+  description: "The deadweight loss of taxation and why the elasticity of taxable income is a sufficient statistic for it, the Laffer curve and the Rawlsian optimum, and linear and top-bracket Laffer rates."

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 110">
+  <rect width="240" height="110" fill="#FDF7F8"/>
+  <!-- axes: tax rate (x) vs revenue (y) -->
+  <path d="M20 10 V95 H225" fill="none" stroke="#666" stroke-width="1.5"/>
+  <!-- Laffer curve: possible optima (navy) up to the Laffer rate, Pareto-inefficient part (maroon) beyond -->
+  <path d="M20 95 C55 40 95 22 141 22" fill="none" stroke="#1B365D" stroke-width="3"/>
+  <path d="M141 22 C175 22 196 45 210 95" fill="none" stroke="#8B1538" stroke-width="3"/>
+  <!-- Laffer rate (gold) -->
+  <line x1="141" y1="16" x2="141" y2="95" stroke="#B8860B" stroke-width="2" stroke-dasharray="4 3"/>
+</svg>
