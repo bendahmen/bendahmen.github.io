@@ -51,13 +51,9 @@
                 <% if (item['pub-info'] && item['pub-info'].links) { %>
                   <% for (const link of item['pub-info'].links) { %>
                     <li class="project-link">
-                      <% if (link.local) { %>
-                        <a href="<%- item.path.substring(0, item.path.lastIndexOf('/')) %>/<%- link.url %>">
-                      <% } else { %>
-                        <a href="<%- link.url %>">
-                      <% } %>
-                          <i class="<%- link.icon %>"></i> <%= link.name %>
-                        </a>
+                      <a href="<%- link.url %>">
+                        <i class="<%- link.icon %>"></i> <%= link.name %>
+                      </a>
                     </li>
                   <% } %>
                 <% } %>

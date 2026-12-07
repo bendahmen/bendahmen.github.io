@@ -3,7 +3,7 @@ title: "Inequality in Internships"
 subtitle: "Understanding the unequal access to internships for university students in the Netherlands"
 date: 2025-06-18
 description: Rich university students in NL are 40% more likely to do an internship than poor students. In this paper we explore whether networks and opportunity costs contribute to this inequality, and how it affects income inequality later in life.
-plot: ../../img/internships/internship_gradient.png
+plot: /img/internships/internship_gradient.png
 author:
   - name: Omry Yoresh
     url: https://www.lse.ac.uk/people/yoresh
@@ -14,7 +14,7 @@ author:
 pub-info:
   links:
     - name: Slides
-      url: ../../papers/internships.pdf
+      url: /papers/internships.pdf
       icon: bi bi-easel
 format: html
 ---
