@@ -2,7 +2,7 @@
 title: "Student Employment in England after the Maintenance Grant Removal"
 date: 2024-06-01
 description: Student employment increased after the UK removed the means-tested maintenance grant. In my paper I analyse whether the grant removal caused an increase in employment by comparing eligible and ineligible students.
-plot: ../../img/employment_ts.png
+plot: /img/employment_ts.png
 author:
   - name: Ben Dahmen
     url: https://bendahmen.github.io/
@@ -10,7 +10,7 @@ author:
 pub-info:
   links:
     - name: PDF
-      url: ../../papers/maintenance_grant.pdf
+      url: /papers/maintenance_grant.pdf
       icon: bi bi-file-earmark-pdf
 format: html
 ---
