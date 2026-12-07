@@ -1,5 +1,9 @@
 project:
   type: website
+  # only .qmd files are site pages; keep agent/dev docs (CLAUDE.md, docs/, CONTEXT.md) off the site
+  render:
+    - "*.qmd"
+    - "!docs/"
   # self-contained teaching decks (rendered elsewhere), listed on teaching/index.qmd
   resources:
     - "teaching/**/*.html"
