@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 110">
+  <rect width="240" height="110" fill="#FDF7F8"/>
+  <!-- axes: year (x) vs taxable income (y) -->
+  <path d="M20 10 V95 H225" fill="none" stroke="#666" stroke-width="1.5"/>
+  <!-- reform (gold) -->
+  <line x1="100" y1="12" x2="100" y2="95" stroke="#B8860B" stroke-width="2" stroke-dasharray="4 3"/>
+  <!-- control (navy) and treatment with a tax cut (maroon): parallel before, diverging after -->
+  <path d="M28 72 L60 68 L100 63 L140 60 L180 58 L215 56" fill="none" stroke="#1B365D" stroke-width="3" stroke-dasharray="7 4"/>
+  <path d="M28 74 L60 69 L100 63 L140 42 L180 32 L215 28" fill="none" stroke="#8B1538" stroke-width="3"/>
+</svg>
