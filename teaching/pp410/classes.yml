@@ -34,6 +34,11 @@
   path: pp410/class7-eitc-labor-supply.html
   image: ../img/teaching/eitc-labor-supply.svg
   description: "Labor supply responses to the EITC, Eissa and Liebman (1996) on TRA86 with diff-in-diff and triple differences, and Kleven's (2020) fifty-year reappraisal."
+- title: "The Elasticity of Taxable Income"
+  class: 8
+  path: pp410/class8-taxable-income.html
+  image: ../img/teaching/taxable-income.svg
+  description: "Feldstein (1995) on TRA86 and the threats to his diff-in-diff, mechanical vs actual tax changes, and Kleven and Schultz (2014) on Danish tax reforms."
 - title: "Tax Design"
   class: 9
   path: pp410/class9-tax-design.html
