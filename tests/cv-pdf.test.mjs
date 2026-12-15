@@ -23,17 +23,19 @@ test('every piece of text in cv.yml appears in the PDF, unchanged', () => {
   const cv = parse(readFileSync('src/content/cv.yml', 'utf8'));
   const want = [cv.name, cv.contact.website, cv.contact.email, cv.research_interests];
   for (const s of cv.sections) {
-    want.push(s.title);
     for (const e of s.entries) want.push(e.title, e.place, e.date, ...(e.notes ?? []), ...(e.items ?? []).flatMap((i) => [i.text, i.date]));
   }
-  for (const w of want.filter(Boolean)) assert.ok(got.toUpperCase().includes(norm(w).toUpperCase()), `PDF is missing "${w}"`);
+  // section titles are set in capitals; everything else must match exactly
+  for (const w of want.filter(Boolean)) assert.ok(got.includes(norm(w)), `PDF is missing "${w}"`);
+  for (const s of cv.sections) assert.ok(got.includes(norm(s.title).toUpperCase()), `PDF is missing section "${s.title}"`);
 });
 
 test('contact details are clickable links', () => {
   const pdf = build();
+  const { contact } = parse(readFileSync('src/content/cv.yml', 'utf8'));
   const urls = execFileSync('pdfinfo', ['-url', pdf]).toString();
-  assert.match(urls, /mailto:b\.a\.dahmen@lse\.ac\.uk/);
-  assert.match(urls, /https:\/\/bendahmen\.github\.io/);
+  assert.ok(urls.includes(`mailto:${contact.email}`), 'email is not a link');
+  assert.ok(urls.includes(`https://${contact.website}`), 'website is not a link');
 });
 
 test('a long CV never splits an entry, or a heading from its first entry, across pages', () => {

@@ -2,12 +2,12 @@
 // missingUrls(distDir, urls) lists the ones a new build no longer serves.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { siteUrls } from '../scripts/old-urls.mjs';
-import { missingUrls, urlToFile } from '../scripts/check-urls.mjs';
+import { missingUrls, urlToFile, readUrlList, brokenRedirects } from '../scripts/check-urls.mjs';
 
 function site(files) {
   const dir = mkdtempSync(join(tmpdir(), 'site-'));
@@ -54,8 +54,15 @@ test('check-urls CLI fails with a message naming the missing URL', () => {
 });
 
 test('the committed URL list is resolved by the check and covers the pages from the ticket', () => {
-  const urls = readFileSync('tests/old-urls.txt', 'utf8').split('\n').filter((l) => l && !l.startsWith('#'));
+  const urls = readUrlList('tests/old-urls.txt');
   for (const u of ['/', '/research/', '/research/internships/', '/research/student_employment/', '/teaching/', '/cv.html', '/cv.pdf', '/papers/internships.pdf', '/papers/maintenance_grant.pdf', '/img/profile.webp', '/teaching/pp410/class1-externalities.html']) {
     assert.ok(urls.includes(u), `old-urls.txt is missing ${u}`);
   }
+});
+
+test('brokenRedirects flags a redirect page that no longer sends visitors to its target', () => {
+  const ok = site({ 'research/index.html': '<meta http-equiv="refresh" content="0; url=/#research" />' });
+  assert.deepEqual(brokenRedirects(ok, { '/research/': '/' }), []);
+  const bad = site({ 'research/index.html': '<h1>Research</h1>' });
+  assert.deepEqual(brokenRedirects(bad, { '/research/': '/' }), ['/research/ -> /']);
 });

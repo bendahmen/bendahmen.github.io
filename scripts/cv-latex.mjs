@@ -21,6 +21,7 @@ const PREAMBLE = String.raw`\documentclass[11pt,a4paper]{article}
 \usepackage{enumitem}
 \usepackage{tabularx}
 \usepackage{needspace}
+\usepackage{refcount}
 \usepackage{lastpage}
 \usepackage{fancyhdr}
 \usepackage{hyperref}
@@ -35,14 +36,14 @@ const PREAMBLE = String.raw`\documentclass[11pt,a4paper]{article}
 \titlespacing*{\section}{0pt}{3.2ex}{1.4ex}
 \setlist[itemize]{leftmargin=1.2em,topsep=0.3ex,itemsep=0pt,label={\color{muted}\textbullet}}
 % one unbreakable block per entry: title and date on the first line, place in italics below
-\newenvironment{cventry}{\par\noindent\begin{minipage}[t]{\linewidth}}{\end{minipage}\par}
+\newenvironment{cventry}{\par\noindent\begin{minipage}[t]{\linewidth}\raggedright}{\end{minipage}\par}
 \newcommand{\cvhead}[3]{\textbf{#1}\hfill{\small\color{muted}#3}\par\if\relax\detokenize{#2}\relax\else\textit{#2}\par\fi}
 \newcommand{\cvitem}[2]{#1 & {\small\color{muted}#2}\\}
 \newcommand{\cvgap}{\par\vspace{1.3ex}}
 `;
 
-/** Rough height of an entry in lines, so a section heading is only set where its first entry fits below it. */
-const lines = (e) => 1 + (e.place ? 1 : 0) + (e.notes?.length ?? 0) + (e.items?.length ?? 0);
+/** Rough height of an entry in lines (wrapped lines not counted), so a section heading is only set where its first entry fits below it. */
+const entryLines = (e) => 1 + (e.place ? 1 : 0) + (e.notes?.length ?? 0) + (e.items?.length ?? 0);
 
 function entry(e) {
   const out = [`\\cvhead{${esc(e.title)}}{${esc(e.place)}}{${esc(e.date)}}`];
@@ -54,16 +55,17 @@ function entry(e) {
 }
 
 function section(s) {
-  const first = s.entries[0] ? lines(s.entries[0]) : 0;
+  const first = s.entries[0] ? entryLines(s.entries[0]) : 0;
+  // + 4 lines: the heading with its rule and spacing, plus slack for a wrapped line
   return `\\needspace{${first + 4}\\baselineskip}\n\\section*{${esc(s.title)}}\n${s.entries.map(entry).join('\n\\cvgap\n')}`;
 }
 
 export function renderCvLatex(cv) {
-  const website = cv.contact.website.replace(/^https?:\/\//, '');
+  const website = (cv.contact.website ?? '').replace(/^https?:\/\//, '');
   const contact = [
-    `\\href{https://${esc(website)}}{${esc(website)}}`,
+    website && `\\href{https://${esc(website)}}{${esc(website)}}`,
     `\\href{mailto:${esc(cv.contact.email)}}{${esc(cv.contact.email)}}`,
-  ].join(' \\quad{\\color{black!30}\\textbar}\\quad ');
+  ].filter(Boolean).join(' \\quad{\\color{black!30}\\textbar}\\quad ');
   const header = [
     `{\\fontsize{26}{30}\\selectfont ${esc(cv.name)}}\\par\\vspace{1.2ex}`,
     `{\\color{muted}${contact}}\\par`,
