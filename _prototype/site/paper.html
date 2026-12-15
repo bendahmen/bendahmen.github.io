@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<!--
+  PROTOTYPE for issue #11 (throwaway). Question: what should a paper page look like in the bd- design system with real content?
+  Uses the internships paper. Three structurally different variants, switchable with ?variant=A|B|C, the bottom bar or the arrow keys.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inequality in Internships · paper page prototype</title>
+<meta name="claude:search" content="Throwaway prototype of a research paper page in three layout variants, switched with a floating bar at the bottom: long read, figure cards, and abstract-first.">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/bundle.css">
+<style>
+  .p-head { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-12) 0 var(--space-12); max-width: 980px; }
+  .p-head h1 { margin: 0; color: var(--ink); text-wrap: balance; }
+  .p-head .bd-subtitle { margin: 0; color: var(--muted); max-width: 40em; }
+  .p-body { display: flex; flex-direction: column; gap: var(--space-16); padding-bottom: var(--space-16); }
+  .p-sub { display: flex; flex-direction: column; gap: var(--space-6); }
+  .p-sub h3 { margin: 0; }
+  .p-sub p { margin: 0; }
+  .p-math { font-family: var(--font-mono); font-size: 14px; background: var(--surface); border-radius: var(--radius-md); padding: var(--space-4); overflow-x: auto; color: var(--ink); }
+  .p-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: var(--space-12); align-items: start; padding-bottom: var(--space-16); }
+  .p-narrow { max-width: var(--measure); margin: 0 auto; display: flex; flex-direction: column; gap: var(--space-8); padding: var(--space-12) 0 var(--space-16); }
+  .p-narrow h1 { margin: 0; color: var(--ink); }
+  details.p-acc { border-top: var(--rule) solid var(--line); padding: var(--space-4) 0; }
+  details.p-acc summary { cursor: pointer; font-weight: 700; font-size: 20px; color: var(--ink); min-height: var(--touch-target); display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+  details.p-acc[open] summary { margin-bottom: var(--space-4); }
+  details.p-acc > :not(summary) + * { margin-top: var(--space-4); }
+</style>
+</head>
+<body class="bd">
+
+<header class="bd-header">
+  <div class="bd-container bd-header__inner">
+    <a class="bd-brand" href="index.html"><span class="bd-brand__name">Ben Dahmen</span><span class="bd-brand__sub">Economics, LSE</span></a>
+    <nav class="bd-nav" aria-label="Main">
+      <a class="bd-nav__link" href="paper.html" aria-current="page">Research</a>
+      <a class="bd-nav__link" href="#">Teaching</a>
+      <a class="bd-nav__link" href="#">CV</a>
+      <a class="bd-pill bd-pill--header" href="mailto:b.a.dahmen@lse.ac.uk"><i data-icon="mail"></i>Get in touch</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ A: Long read with side labels ============ -->
+<main data-variant="A" data-name="Long read, side labels" hidden>
+  <div class="bd-container">
+    <section class="p-head">
+      <a class="bd-link bd-link--back" href="index.html"><i data-icon="left"></i>All research</a>
+      <div class="bd-meta-row"><span class="bd-status bd-status--wip">Work in progress</span><span class="bd-eyebrow">June 2025</span></div>
+      <h1 class="bd-title">Inequality in Internships</h1>
+      <p class="bd-subtitle">Understanding the unequal access to internships for university students in the Netherlands</p>
+      <p class="bd-row__byline">with <a href="https://www.lse.ac.uk/people/yoresh">Omry Yoresh</a> (LSE)</p>
+      <div class="bd-actions">
+        <a class="bd-btn bd-btn--lg bd-btn--primary" href="papers/internships.pdf"><i data-icon="slides"></i>Slides (PDF)</a>
+        <a class="bd-btn bd-btn--lg bd-btn--secondary" href="mailto:b.a.dahmen@lse.ac.uk"><i data-icon="mail"></i>Send me comments</a>
+      </div>
+    </section>
+
+    <div class="p-body">
+      <section class="bd-stats" aria-label="Key findings">
+        <div class="bd-stat"><p class="bd-stat__label">The gap</p><p class="bd-stat__value">38%</p><p class="bd-stat__text">more likely to do an internship if your parents are the richest rather than the poorest</p></div>
+        <div class="bd-stat"><p class="bd-stat__label">Programme choice</p><p class="bd-stat__value">23%</p><p class="bd-stat__text">of the gap is linked to the university programme a student enrols in</p></div>
+        <div class="bd-stat"><p class="bd-stat__label">Connections</p><p class="bd-stat__value">≥ 9%</p><p class="bd-stat__text">of the gap comes from family connections, from a comparison of siblings</p></div>
+        <div class="bd-stat"><p class="bd-stat__label">Later income</p><p class="bd-stat__value">12%</p><p class="bd-stat__text">of income inequality seven years after graduation is linked to internships</p></div>
+      </section>
+
+      <section class="bd-section">
+        <h2 class="bd-section__label">Abstract</h2>
+        <div class="bd-section__body">
+          <p>Internships may play an important role in shaping labour market inequality. Using Dutch administrative data, we show that the richest university students are 38% more likely to do an internship than the poorest students. This inequality matters: the literature finds long-term wage returns to an internship of five to ten percent, and we show that internships are associated with 12% of income inequality seven years after graduation.</p>
+          <p>High school exam scores don't explain any of the gap, but selection into university programmes explains 23%. Comparing siblings, family connections explain at least 9%. We also show evidence that the opportunity cost of an internship matters.</p>
+        </div>
+      </section>
+
+      <figure class="bd-figure">
+        <div class="bd-figure__frame"><img src="img/internships/internship_gradient.png" alt="The share of students doing an internship rises steadily with parents' income percentile"></div>
+        <figcaption class="bd-figure__caption"><span class="bd-figure__label">Figure 1</span><span class="bd-figure__text">Share of students who do an internship during their degree, by their parents' income percentile. Source: Dutch administrative data.</span></figcaption>
+      </figure>
+
+      <section class="bd-section">
+        <h2 class="bd-section__label">Selection</h2>
+        <div class="bd-section__body">
+          <p>Some of the gap could come from which subjects, universities and programmes rich and poor students choose. Controlling for the exact programme flattens the gradient by 23%. That may reflect taste, or better information: richer students may get better guidance on which programmes lead to good careers.</p>
+          <figure class="bd-figure bd-figure--compact"><div class="bd-figure__frame"><img src="img/internships/internship_residualisation_selection.png" alt="The internship gradient flattens by 23% after controlling for university programme"></div><figcaption class="bd-figure__caption"><span class="bd-figure__label">Figure 2</span><span class="bd-figure__text">The gradient before and after controlling for each measure of selection.</span></figcaption></figure>
+        </div>
+      </section>
+
+      <section class="bd-section">
+        <h2 class="bd-section__label">Connections</h2>
+        <div class="bd-section__body">
+          <p>We compare siblings, one of whom has a family member working in an industry where their field typically does internships. A connection raises the chance of an internship by 1.1 percentage points for Master's students, about 5%, and by 10–15% in some fields.</p>
+          <div class="p-math">Internship<sub>i</sub> = α + β·Connection<sub>i</sub> + γ<sub>f</sub> Family<sub>f</sub> + λ<sub>su</sub> Field<sub>s</sub>×Uni<sub>u</sub> + θ<sub>y</sub> Year<sub>y</sub> + ε<sub>i</sub></div>
+          <figure class="bd-figure bd-figure--compact"><div class="bd-figure__frame"><img src="img/internships/connections_te_het.png" alt="The effect of a family connection varies a lot by field of study"></div><figcaption class="bd-figure__caption"><span class="bd-figure__label">Figure 3</span><span class="bd-figure__text">Effect of a family connection on doing an internship, by field of study.</span></figcaption></figure>
+          <p>If every student had a connection, the gap would shrink by 9%.</p>
+          <figure class="bd-figure bd-figure--compact"><div class="bd-figure__frame"><img src="img/internships/counterfactual_res_fs_new.png" alt="The counterfactual gradient with connections for all is 9% flatter"></div><figcaption class="bd-figure__caption"><span class="bd-figure__label">Figure 4</span><span class="bd-figure__text">Original and counterfactual gradient if every student had a connection.</span></figcaption></figure>
+        </div>
+      </section>
+
+      <section class="bd-section">
+        <h2 class="bd-section__label">Opportunity costs</h2>
+        <div class="bd-section__body">
+          <p>Many Dutch students work in student jobs that pay the minimum wage, which makes a badly paid internship costly. The gradient for student jobs is much flatter, and poorer students are far more likely to work in "survival" jobs such as retail and hospitality. This evidence is indicative for now.</p>
+          <div class="bd-grid" style="--bd-grid-min: 260px; --bd-grid-gap: 24px">
+            <figure class="bd-figure bd-figure--compact"><div class="bd-figure__frame"><img src="img/internships/internships_vs_jobs_gradients_new.png" alt="The gradient for student jobs is much flatter than for internships"></div><figcaption class="bd-figure__caption"><span class="bd-figure__label">Figure 5</span><span class="bd-figure__text">Internships and student jobs, by parents' income.</span></figcaption></figure>
+            <figure class="bd-figure bd-figure--compact"><div class="bd-figure__frame"><img src="img/internships/relevant_vs_survival_gradients.png" alt="Poorer students are more likely to work in survival jobs"></div><figcaption class="bd-figure__caption"><span class="bd-figure__label">Figure 6</span><span class="bd-figure__text">Relevant and survival jobs, by parents' income.</span></figcaption></figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="bd-section">
+        <h2 class="bd-section__label">Does it matter?</h2>
+        <div class="bd-section__body">
+          <p>Internships raise wages by 5–15% in the literature. In the Dutch data, more than 10% of intergenerational income inequality is linked to whether a student did an internship.</p>
+          <div class="bd-table-wrap">
+            <table class="bd-table">
+              <thead><tr><th scope="col" style="width:46%">Years after graduation</th><th scope="col">3 years</th><th scope="col">5 years</th><th scope="col">7 years</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Income gradient, not controlling for internships</th><td>0.110</td><td>0.358</td><td>0.388</td></tr>
+                <tr><th scope="row">Income gradient, controlling for internships</th><td>0.084</td><td>0.322</td><td>0.340</td></tr>
+              </tbody>
+              <tfoot><tr><th scope="row">Reduction in the gradient</th><td>24.2%</td><td>10.1%</td><td>12.6%</td></tr></tfoot>
+            </table>
+          </div>
+          <p class="bd-table__note">Table 2. Gap in log labour income between children of the richest and the poorest parents. All estimates significant at the 1% level.</p>
+        </div>
+      </section>
+
+      <nav class="bd-pager" aria-label="More research">
+        <a class="bd-link bd-link--back" href="index.html"><i data-icon="left"></i>All research</a>
+        <a class="bd-pager__next" href="#"><span class="bd-pager__label">Next paper</span><span class="bd-pager__title">Student Employment in England after the Maintenance Grant Removal</span></a>
+      </nav>
+    </div>
+  </div>
+</main>
+
+<!-- ============ B: Visual summary with figure cards ============ -->
+<main data-variant="B" data-name="Visual summary, figure cards" hidden>
+  <div class="bd-container">
+    <section class="p-split" style="padding-top:var(--space-12)">
+      <div class="bd-stack" style="--bd-stack-gap: var(--space-4)">
+        <a class="bd-link bd-link--back" href="index.html"><i data-icon="left"></i>All research</a>
+        <div class="bd-meta-row"><span class="bd-status bd-status--wip">Work in progress</span><span class="bd-eyebrow">June 2025 · with Omry Yoresh</span></div>
+        <h1 class="bd-h1" style="margin:0;color:var(--ink)">Inequality in Internships</h1>
+        <p class="bd-lead" style="margin:0;color:var(--body)">Students from the richest families are 38% more likely to do an internship than students from the poorest. We ask why, and what it means for income inequality later in life.</p>
+        <div class="bd-actions">
+          <a class="bd-btn bd-btn--primary" href="papers/internships.pdf"><i data-icon="slides"></i>Slides (PDF)</a>
+          <a class="bd-btn bd-btn--secondary" href="#abstract-b">Abstract<i data-icon="right"></i></a>
+        </div>
+      </div>
+      <figure class="bd-figure">
+        <div class="bd-figure__frame"><img src="img/internships/internship_gradient.png" alt="The share of students doing an internship rises steadily with parents' income percentile"></div>
+        <figcaption class="bd-figure__caption"><span class="bd-figure__label">Figure 1</span><span class="bd-figure__text">Share of students doing an internship, by parents' income percentile.</span></figcaption>
+      </figure>
+    </section>
+
+    <section style="padding-bottom:var(--space-16)">
+      <h2 class="bd-h2" style="margin:0 0 var(--space-8)">Why do rich students do more internships?</h2>
+      <div class="bd-grid" style="--bd-grid-min: 240px; --bd-grid-gap: 24px">
+        <article class="bd-figcard"><div class="bd-figcard__media"><img src="img/internships/internship_residualisation_selection.png" alt="The gradient flattens by 23% after controlling for programme"></div><div class="bd-figcard__body"><div class="bd-figcard__head"><h3 class="bd-figcard__title">Selection</h3><span class="bd-tag">23% of the gap</span></div><p class="bd-figcard__text">Controlling for the exact university programme flattens the gradient by 23%.</p></div></article>
+        <article class="bd-figcard"><div class="bd-figcard__media"><img src="img/internships/counterfactual_res_fs_new.png" alt="Giving every student a connection flattens the gradient by 9%"></div><div class="bd-figcard__body"><div class="bd-figcard__head"><h3 class="bd-figcard__title">Connections</h3><span class="bd-tag">≥ 9% of the gap</span></div><p class="bd-figcard__text">Comparing siblings, a family connection in the right industry raises the chance of an internship; in some fields by 10–15%.</p></div></article>
+        <article class="bd-figcard"><div class="bd-figcard__media"><img src="img/internships/relevant_vs_survival_gradients.png" alt="Poorer students work more in survival jobs"></div><div class="bd-figcard__body"><div class="bd-figcard__head"><h3 class="bd-figcard__title">Opportunity costs</h3><span class="bd-tag bd-tag--neutral">Indicative</span></div><p class="bd-figcard__text">Poorer students are much more likely to hold minimum-wage "survival" jobs that an unpaid internship would replace.</p></div></article>
+        <article class="bd-figcard"><div class="bd-figcard__media" style="display:grid;place-items:center;background:var(--surface)"><p class="bd-number" style="margin:0;color:var(--ink)">0.002</p></div><div class="bd-figcard__body"><div class="bd-figcard__head"><h3 class="bd-figcard__title">Ability</h3><span class="bd-tag bd-tag--neutral">No role</span></div><p class="bd-figcard__text">High school exam scores don't predict who does an internship, and controlling for them leaves the gap unchanged.</p></div></article>
+      </div>
+    </section>
+
+    <section class="bd-stats bd-stats--3" aria-label="Why it matters" style="margin-bottom:var(--space-16)">
+      <div class="bd-stat"><p class="bd-stat__label">Wage return</p><p class="bd-stat__value">5–15%</p><p class="bd-stat__text">higher wages from an internship, in the existing literature</p></div>
+      <div class="bd-stat"><p class="bd-stat__label">In our data</p><p class="bd-stat__value">20%</p><p class="bd-stat__text">higher wages seven years after graduation for students who did one</p></div>
+      <div class="bd-stat"><p class="bd-stat__label">Later inequality</p><p class="bd-stat__value">12%</p><p class="bd-stat__text">of intergenerational income inequality is linked to internships</p></div>
+    </section>
+
+    <section class="bd-section" id="abstract-b" style="margin-bottom:var(--space-16)">
+      <h2 class="bd-section__label">Abstract</h2>
+      <div class="bd-section__body">
+        <p>Internships may play an important role in shaping labour market inequality. Using Dutch administrative data, we show that the richest university students are 38% more likely to do an internship than the poorest students. This inequality matters: we show that internships are associated with 12% of income inequality seven years after graduation. Selection into university programmes explains 23% of the gap, and family connections at least 9%.</p>
+      </div>
+    </section>
+
+    <nav class="bd-pager" aria-label="More research" style="margin-bottom:var(--space-16)">
+      <a class="bd-link bd-link--back" href="index.html"><i data-icon="left"></i>All research</a>
+      <a class="bd-pager__next" href="#"><span class="bd-pager__label">Next paper</span><span class="bd-pager__title">Student Employment in England after the Maintenance Grant Removal</span></a>
+    </nav>
+  </div>
+</main>
+
+<!-- ============ C: Abstract first, narrow column, expandable summary ============ -->
+<main data-variant="C" data-name="Abstract first, narrow column" hidden>
+  <div class="bd-container">
+    <article class="p-narrow">
+      <a class="bd-link bd-link--back" href="index.html"><i data-icon="left"></i>All research</a>
+      <div class="bd-stack" style="--bd-stack-gap: var(--space-3)">
+        <div class="bd-meta-row"><span class="bd-status bd-status--wip">Work in progress</span><span class="bd-eyebrow">June 2025</span></div>
+        <h1 class="bd-h2-lg">Inequality in Internships</h1>
+        <p class="bd-body" style="margin:0;color:var(--muted)">with <a href="https://www.lse.ac.uk/people/yoresh">Omry Yoresh</a></p>
+        <div class="p-pills" style="display:flex;gap:8px;flex-wrap:wrap"><a class="bd-pill" href="papers/internships.pdf"><i data-icon="slides"></i>Slides (PDF)</a><a class="bd-pill" href="#"><i data-icon="doc"></i>Paper (PDF) · soon</a></div>
+      </div>
+      <section class="bd-stack" style="--bd-stack-gap: var(--space-4)">
+        <p class="bd-label" style="margin:0">Abstract</p>
+        <p class="bd-reading" style="margin:0">Internships may play an important role in shaping labour market inequality. Using Dutch administrative data, we show that the richest university students are 38% more likely to do an internship than the poorest students. This inequality matters. The literature has found long-term wage returns to doing an internship between five and ten percent, and we show that internships are associated with 12% of income inequality seven years after graduation.</p>
+        <p class="bd-reading" style="margin:0">High school exam scores don't explain any of the inequality between rich and poor; selection into university programmes explains 23%. Comparing siblings, family connections explain at least 9%. Lastly, we show evidence that the opportunity costs of doing an internship may be important as well.</p>
+      </section>
+      <figure class="bd-figure">
+        <div class="bd-figure__frame"><img src="img/internships/internship_gradient.png" alt="The share of students doing an internship rises steadily with parents' income percentile"></div>
+        <figcaption class="bd-figure__caption"><span class="bd-figure__label">Figure 1</span><span class="bd-figure__text">Share of students doing an internship, by parents' income percentile. Source: Dutch administrative data.</span></figcaption>
+      </figure>
+      <section>
+        <h2 class="bd-h3" style="margin:0 0 var(--space-4)">5-minute summary</h2>
+        <details class="p-acc" open><summary>Selection <span class="bd-tag">23% of the gap</span></summary>
+          <p class="bd-body">Controlling for the exact university programme flattens the gradient by 23%: part of the gap is which programmes rich and poor students choose.</p>
+          <figure class="bd-figure bd-figure--compact"><div class="bd-figure__frame"><img src="img/internships/internship_residualisation_selection.png" alt="The gradient flattens by 23% after controlling for programme"></div></figure>
+        </details>
+        <details class="p-acc"><summary>Connections <span class="bd-tag">≥ 9% of the gap</span></summary>
+          <p class="bd-body">Comparing siblings, a family connection in the right industry raises the chance of an internship by about 5%, and by 10–15% in some fields.</p>
+          <figure class="bd-figure bd-figure--compact"><div class="bd-figure__frame"><img src="img/internships/connections_te_het.png" alt="Connection effects by field"></div></figure>
+        </details>
+        <details class="p-acc"><summary>Opportunity costs <span class="bd-tag bd-tag--neutral">Indicative</span></summary>
+          <p class="bd-body">Poorer students are much more likely to work in minimum-wage survival jobs, which makes an unpaid internship costly.</p>
+        </details>
+        <details class="p-acc"><summary>Ability <span class="bd-tag bd-tag--neutral">No role</span></summary>
+          <p class="bd-body">Exam scores don't predict internships and leave the gap unchanged.</p>
+        </details>
+        <details class="p-acc"><summary>Does it matter? <span class="bd-tag">12% of later inequality</span></summary>
+          <p class="bd-body">More than 10% of intergenerational income inequality seven years after graduation is linked to internships.</p>
+        </details>
+      </section>
+      <nav class="bd-pager" aria-label="More research">
+        <a class="bd-link bd-link--back" href="index.html"><i data-icon="left"></i>All research</a>
+        <a class="bd-pager__next" href="#"><span class="bd-pager__label">Next paper</span><span class="bd-pager__title">Student Employment in England after the Maintenance Grant Removal</span></a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="bd-footer">
+  <div class="bd-container bd-footer__inner">
+    <p class="bd-footer__text">Ben Dahmen · Department of Economics, London School of Economics</p>
+    <nav class="bd-footer__nav" aria-label="Elsewhere">
+      <a class="bd-footer__link" href="mailto:b.a.dahmen@lse.ac.uk">Email</a>
+      <a class="bd-footer__link" href="https://www.lse.ac.uk/people/benjamin-dahmen">LSE profile</a>
+      <a class="bd-footer__link" href="https://x.com/bendahmen27">X</a>
+      <a class="bd-footer__link" href="https://github.com/bendahmen">GitHub</a>
+    </nav>
+  </div>
+</footer>
+<script src="proto.js"></script>
+</body>
+</html>

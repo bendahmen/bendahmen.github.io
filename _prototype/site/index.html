@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<!--
+  PROTOTYPE for issue #11 (throwaway). Question: what should the home page look like in the bd- design system with real content?
+  Three structurally different variants on one page, switchable with ?variant=A|B|C, the bottom bar or the arrow keys.
+  Intro copy is draft wording for the prototype, not agreed text.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ben Dahmen · home prototype</title>
+<meta name="claude:search" content="Throwaway prototype of an academic economist home page in three layout variants, switched with a floating bar at the bottom. White pages, one blue, charts and key numbers lead.">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/bundle.css">
+<style>
+  /* prototype-only layout glue, built from tokens */
+  .p-hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: var(--space-12); align-items: end; padding: var(--space-20) 0 var(--space-16); }
+  .p-hero__text { display: flex; flex-direction: column; gap: var(--space-6); }
+  .p-sec { padding: var(--space-16) 0; }
+  .p-sec__head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4); margin-bottom: var(--space-4); }
+  .p-intro-strip { padding: var(--space-16) 0 var(--space-12); display: flex; flex-direction: column; gap: var(--space-4); max-width: var(--measure); }
+  .p-feature { display: flex; flex-direction: column; gap: var(--space-8); padding-bottom: var(--space-16); }
+  .p-feature__head { display: flex; flex-direction: column; gap: var(--space-3); max-width: 900px; }
+  .p-two { display: grid; grid-template-columns: 300px 1fr; gap: var(--space-16); padding: var(--space-16) 0; align-items: start; }
+  @media (max-width: 820px) { .p-two { grid-template-columns: 1fr; } }
+  .p-aside { position: sticky; top: var(--space-8); display: flex; flex-direction: column; gap: var(--space-6); }
+  .p-main { display: flex; flex-direction: column; gap: var(--space-16); max-width: var(--measure); }
+  .p-paper { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-6) 0; border-top: var(--rule) solid var(--line); }
+  .p-paper h3 { margin: 0; }
+  .p-pills { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
+  .p-links { display: flex; flex-direction: column; gap: 0; }
+</style>
+</head>
+<body class="bd">
+
+<header class="bd-header">
+  <div class="bd-container bd-header__inner">
+    <a class="bd-brand" href="index.html"><span class="bd-brand__name">Ben Dahmen</span><span class="bd-brand__sub">Economics, LSE</span></a>
+    <nav class="bd-nav" aria-label="Main">
+      <a class="bd-nav__link" href="paper.html">Research</a>
+      <a class="bd-nav__link" href="#">Teaching</a>
+      <a class="bd-nav__link" href="#">CV</a>
+      <a class="bd-pill bd-pill--header" href="mailto:b.a.dahmen@lse.ac.uk"><i data-icon="mail"></i>Get in touch</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ A: Portrait hero, then paper rows ============ -->
+<main data-variant="A" data-name="Portrait hero + paper rows">
+  <div class="bd-container">
+    <section class="p-hero">
+      <div class="p-hero__text">
+        <p class="bd-eyebrow bd-eyebrow--accent">PhD candidate · London School of Economics</p>
+        <h1 class="bd-display" style="margin:0;color:var(--ink)">Ben Dahmen</h1>
+        <p class="bd-lead" style="margin:0;max-width:34em;color:var(--body)">I study how students from different backgrounds enter the labour market: who gets internships, who works during university, and what that means for inequality later in life.</p>
+        <dl class="bd-meta" style="max-width:460px">
+          <div class="bd-meta__item"><dt class="bd-meta__term">Fields</dt><dd class="bd-meta__value">Labour economics, public economics</dd></div>
+          <div class="bd-meta__item"><dt class="bd-meta__term">Supervisors</dt><dd class="bd-meta__value">Steve Pischke, Alan Manning and Johannes Spinnewijn</dd></div>
+        </dl>
+        <div class="bd-actions">
+          <a class="bd-btn bd-btn--lg bd-btn--primary" href="#"><i data-icon="doc"></i>CV (PDF)</a>
+          <a class="bd-btn bd-btn--lg bd-btn--secondary" href="mailto:b.a.dahmen@lse.ac.uk"><i data-icon="mail"></i>Email me</a>
+        </div>
+      </div>
+      <div class="bd-portrait" style="max-width:400px;justify-self:end;width:100%"><img src="img/profile.webp" alt="Portrait of Ben Dahmen"></div>
+    </section>
+
+    <section class="p-sec" style="padding-top:0">
+      <div class="p-sec__head"><h2 class="bd-h2" style="margin:0">Research</h2><a class="bd-link" href="paper.html">All research<i data-icon="right"></i></a></div>
+      <article class="bd-row">
+        <div class="bd-row__text">
+          <div class="bd-meta-row"><span class="bd-status bd-status--wip">Work in progress</span><span class="bd-eyebrow">June 2025</span></div>
+          <h3 class="bd-row__title"><a href="paper.html">Inequality in Internships</a></h3>
+          <p class="bd-row__subtitle">Understanding the unequal access to internships for university students in the Netherlands</p>
+          <p class="bd-row__byline">with <a href="https://www.lse.ac.uk/people/yoresh">Omry Yoresh</a></p>
+          <p class="bd-row__summary">The richest university students are 38% more likely to do an internship than the poorest. Programme choice explains 23% of this gap and family connections at least 9%.</p>
+          <div class="bd-row__actions">
+            <a class="bd-btn bd-btn--primary" href="papers/internships.pdf"><i data-icon="slides"></i>Slides (PDF)</a>
+            <a class="bd-btn bd-btn--secondary" href="paper.html">Read the summary<i data-icon="right"></i></a>
+          </div>
+        </div>
+        <figure class="bd-row__media bd-figure bd-figure--compact">
+          <a class="bd-figure__frame" href="paper.html" aria-label="Inequality in Internships: summary page"><img src="img/internships/internship_gradient.png" alt="The share of students doing an internship rises with parents' income"></a>
+          <figcaption class="bd-figure__caption">Fig. 1 · Share of students doing an internship, by parents' income percentile</figcaption>
+        </figure>
+      </article>
+      <article class="bd-row">
+        <div class="bd-row__text">
+          <div class="bd-meta-row"><span class="bd-status">Working paper</span><span class="bd-eyebrow">June 2024</span></div>
+          <h3 class="bd-row__title"><a href="#">Student Employment in England after the Maintenance Grant Removal</a></h3>
+          <p class="bd-row__summary">Student employment rose after the UK removed the maintenance grant in 2016, but it rose just as much for students who were never eligible. The grant removal did not cause the increase.</p>
+          <div class="bd-row__actions">
+            <a class="bd-btn bd-btn--primary" href="#"><i data-icon="doc"></i>Paper (PDF)</a>
+            <a class="bd-btn bd-btn--secondary" href="#">Read the summary<i data-icon="right"></i></a>
+          </div>
+        </div>
+        <figure class="bd-row__media bd-figure bd-figure--compact">
+          <a class="bd-figure__frame" href="#"><img src="img/employment_ts.png" alt="Student employment increased after the grant was removed"></a>
+          <figcaption class="bd-figure__caption">Fig. 1 · Student employment rate over time</figcaption>
+        </figure>
+      </article>
+    </section>
+  </div>
+  <section class="bd-band">
+    <div class="bd-container bd-band__inner">
+      <div class="bd-band__text">
+        <p class="bd-eyebrow">Teaching · 2026/27</p>
+        <h2 class="bd-h2-sm" style="color:var(--ink)">PP410 Public Economics for Public Policy</h2>
+        <p style="max-width:40em;color:var(--muted)">I'm a class teacher at the LSE School of Public Policy. The slides for every class are online as interactive decks.</p>
+      </div>
+      <a class="bd-btn bd-btn--dark" href="#">Browse the slides<i data-icon="right"></i></a>
+    </div>
+  </section>
+</main>
+
+<!-- ============ B: Findings first ============ -->
+<main data-variant="B" data-name="Findings first" hidden>
+  <div class="bd-container">
+    <section class="p-intro-strip">
+      <p class="bd-eyebrow bd-eyebrow--accent">PhD candidate · London School of Economics</p>
+      <p class="bd-h2-lg" style="margin:0;color:var(--ink)">I'm Ben, a labour and public economist. I study why students from richer families get a head start in the labour market.</p>
+      <p class="bd-body" style="margin:0;color:var(--muted)">Supervised by Steve Pischke, Alan Manning and Johannes Spinnewijn. <a href="#">CV (PDF)</a> · <a href="mailto:b.a.dahmen@lse.ac.uk">Email</a></p>
+    </section>
+
+    <section class="p-feature">
+      <div class="p-feature__head">
+        <div class="bd-meta-row"><span class="bd-status bd-status--wip">Work in progress</span><span class="bd-eyebrow">Featured paper · with Omry Yoresh</span></div>
+        <h2 class="bd-h1" style="margin:0;color:var(--ink)"><a href="paper.html" style="color:inherit;text-decoration:none">Inequality in Internships</a></h2>
+        <p class="bd-subtitle" style="margin:0;color:var(--muted)">Understanding the unequal access to internships for university students in the Netherlands</p>
+      </div>
+      <section class="bd-stats" aria-label="Key findings">
+        <div class="bd-stat"><p class="bd-stat__label">The gap</p><p class="bd-stat__value">38%</p><p class="bd-stat__text">more likely to do an internship if your parents are the richest rather than the poorest</p></div>
+        <div class="bd-stat"><p class="bd-stat__label">Programme choice</p><p class="bd-stat__value">23%</p><p class="bd-stat__text">of the gap is linked to the university programme a student enrols in</p></div>
+        <div class="bd-stat"><p class="bd-stat__label">Connections</p><p class="bd-stat__value">≥ 9%</p><p class="bd-stat__text">of the gap comes from family connections, from a comparison of siblings</p></div>
+        <div class="bd-stat"><p class="bd-stat__label">Later income</p><p class="bd-stat__value">12%</p><p class="bd-stat__text">of income inequality seven years after graduation is linked to internships</p></div>
+      </section>
+      <figure class="bd-figure">
+        <div class="bd-figure__frame"><img src="img/internships/internship_gradient.png" alt="The share of students doing an internship rises steadily with parents' income percentile"></div>
+        <figcaption class="bd-figure__caption"><span class="bd-figure__label">Figure 1</span><span class="bd-figure__text">Share of students who do an internship during their degree, by their parents' income percentile. Source: Dutch administrative data.</span></figcaption>
+      </figure>
+      <div class="bd-actions">
+        <a class="bd-btn bd-btn--lg bd-btn--primary" href="papers/internships.pdf"><i data-icon="slides"></i>Slides (PDF)</a>
+        <a class="bd-btn bd-btn--lg bd-btn--secondary" href="paper.html">Read the 5-minute summary<i data-icon="right"></i></a>
+      </div>
+    </section>
+
+    <section class="p-sec" style="border-top:var(--rule) solid var(--line)">
+      <div class="p-sec__head"><h2 class="bd-h2-sm" style="margin:0">Other research</h2></div>
+      <ul class="bd-list">
+        <li class="bd-list__item"><span class="bd-list__main"><a href="#">Student Employment in England after the Maintenance Grant Removal</a></span><span class="bd-list__meta">Working paper · 2024</span></li>
+      </ul>
+    </section>
+    <section class="p-sec" style="border-top:var(--rule) solid var(--line);padding-top:var(--space-8)">
+      <div class="p-sec__head"><h2 class="bd-h2-sm" style="margin:0">Teaching</h2><a class="bd-link" href="#">All slides<i data-icon="right"></i></a></div>
+      <ul class="bd-list">
+        <li class="bd-list__item"><span class="bd-list__main"><span class="bd-code">PP410</span>Public Economics for Public Policy</span><span class="bd-list__meta">2024/25 – 2026/27</span></li>
+        <li class="bd-list__item"><span class="bd-list__main"><span class="bd-code">EC2B3</span>Macroeconomics II</span><span class="bd-list__meta">2023/24 – 2025/26</span></li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<!-- ============ C: Classic two-column academic page ============ -->
+<main data-variant="C" data-name="Classic sidebar, text-led" hidden>
+  <div class="bd-container p-two">
+    <aside class="p-aside">
+      <div class="bd-portrait" style="max-width:260px"><img src="img/profile.webp" alt="Portrait of Ben Dahmen"></div>
+      <div>
+        <h1 class="bd-h2-lg" style="margin:0;color:var(--ink)">Ben Dahmen</h1>
+        <p class="bd-body-sm" style="margin:4px 0 0;color:var(--muted)">PhD candidate in Economics<br>London School of Economics</p>
+      </div>
+      <div class="p-links">
+        <a class="bd-link" href="#"><i data-icon="doc"></i>CV (PDF)</a>
+        <a class="bd-link bd-link--quiet" href="mailto:b.a.dahmen@lse.ac.uk">b.a.dahmen@lse.ac.uk</a>
+        <a class="bd-link bd-link--quiet" href="https://www.lse.ac.uk/people/benjamin-dahmen">LSE profile<i data-icon="ext" data-sm></i></a>
+        <a class="bd-link bd-link--quiet" href="https://github.com/bendahmen">GitHub<i data-icon="ext" data-sm></i></a>
+        <a class="bd-link bd-link--quiet" href="https://x.com/bendahmen27">X<i data-icon="ext" data-sm></i></a>
+      </div>
+    </aside>
+    <div class="p-main">
+      <section class="bd-stack">
+        <p class="bd-reading" style="margin:0">I'm a PhD candidate at the LSE. My research is in labour and public economics, and asks how family background shapes the way students enter the labour market: who gets internships, who works during university, and what that means for inequality later in life.</p>
+        <dl class="bd-meta">
+          <div class="bd-meta__item"><dt class="bd-meta__term">Fields</dt><dd class="bd-meta__value">Labour economics, public economics</dd></div>
+          <div class="bd-meta__item"><dt class="bd-meta__term">Supervisors</dt><dd class="bd-meta__value">Steve Pischke, Alan Manning and Johannes Spinnewijn</dd></div>
+        </dl>
+      </section>
+      <section>
+        <h2 class="bd-h2-sm" style="margin:0 0 var(--space-2)">Research</h2>
+        <article class="p-paper">
+          <div class="bd-meta-row"><span class="bd-status bd-status--wip">Work in progress</span><span class="bd-eyebrow">with Omry Yoresh</span></div>
+          <h3 class="bd-h4"><a href="paper.html">Inequality in Internships</a></h3>
+          <p class="bd-body-sm" style="margin:0;color:var(--muted)">The richest university students in the Netherlands are 38% more likely to do an internship than the poorest. Programme choice explains 23% of the gap and family connections at least 9%; internships account for 12% of income inequality seven years after graduation.</p>
+          <div class="p-pills"><a class="bd-pill" href="papers/internships.pdf"><i data-icon="slides"></i>Slides</a><a class="bd-pill bd-pill--soft" href="paper.html">Summary<i data-icon="right"></i></a></div>
+        </article>
+        <article class="p-paper">
+          <div class="bd-meta-row"><span class="bd-status">Working paper</span><span class="bd-eyebrow">2024</span></div>
+          <h3 class="bd-h4"><a href="#">Student Employment in England after the Maintenance Grant Removal</a></h3>
+          <p class="bd-body-sm" style="margin:0;color:var(--muted)">Student employment rose after the 2016 grant removal, but equally for eligible and ineligible students, so the removal did not cause it.</p>
+          <div class="p-pills"><a class="bd-pill" href="#"><i data-icon="doc"></i>Paper (PDF)</a><a class="bd-pill bd-pill--soft" href="#">Summary<i data-icon="right"></i></a></div>
+        </article>
+      </section>
+      <section>
+        <h2 class="bd-h2-sm" style="margin:0 0 var(--space-2)">Teaching</h2>
+        <ul class="bd-list">
+          <li class="bd-list__item"><span class="bd-list__main"><span class="bd-code">PP410</span><a href="#">Public Economics for Public Policy</a> (slides)</span><span class="bd-list__meta">2024/25 – 2026/27</span></li>
+          <li class="bd-list__item"><span class="bd-list__main"><span class="bd-code">EC2B3</span>Macroeconomics II</span><span class="bd-list__meta">2023/24 – 2025/26</span></li>
+          <li class="bd-list__item"><span class="bd-list__main">Excellence in Education Award</span><span class="bd-list__meta">2024/25</span></li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="bd-footer">
+  <div class="bd-container bd-footer__inner">
+    <p class="bd-footer__text">Ben Dahmen · Department of Economics, London School of Economics</p>
+    <nav class="bd-footer__nav" aria-label="Elsewhere">
+      <a class="bd-footer__link" href="mailto:b.a.dahmen@lse.ac.uk">Email</a>
+      <a class="bd-footer__link" href="https://www.lse.ac.uk/people/benjamin-dahmen">LSE profile</a>
+      <a class="bd-footer__link" href="https://x.com/bendahmen27">X</a>
+      <a class="bd-footer__link" href="https://github.com/bendahmen">GitHub</a>
+    </nav>
+  </div>
+</footer>
+<script src="proto.js"></script>
+</body>
+</html>
