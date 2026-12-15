@@ -11,6 +11,6 @@ export const site = {
     { text: 'Ben Dahmen', footer: 'X', href: 'https://x.com/bendahmen27' },
     { text: 'GitHub', href: 'https://github.com/bendahmen' },
   ],
-  // cookie-free page counter (GoatCounter). Set the site code once Ben has an account, e.g. 'bendahmen'.
-  goatcounter: '',
+  // cookie-free page counter (GoatCounter): https://bendahmen.goatcounter.com
+  goatcounter: 'bendahmen',
 };
