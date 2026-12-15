@@ -1,0 +1,11 @@
+---
+import Icon from './Icon.astro';
+interface Props { links: { name: string; url: string; kind: 'slides' | 'pdf' | 'link' }[]; size?: 'md' | 'lg' }
+const { links, size = 'md' } = Astro.props;
+const icon = { slides: 'slides', pdf: 'doc', link: 'ext' } as const;
+---
+{links.map((l, i) => (
+  <a class={`bd-btn ${size === 'lg' ? 'bd-btn--lg ' : ''}${i === 0 ? 'bd-btn--primary' : 'bd-btn--secondary'}`} href={l.url}>
+    <Icon name={icon[l.kind]} size={size === 'lg' ? 'lg' : 'md'} />{l.name}
+  </a>
+))}

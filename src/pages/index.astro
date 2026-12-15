@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import PaperLinks from '../components/PaperLinks.astro';
+import { getPapers, statusLabel, monthYear } from '../lib/papers';
+import { site } from '../site';
+import { getCollection } from 'astro:content';
+
+const papers = await getPapers();
+const hasDecks = (await getCollection('decks')).length > 0;
+const lse = site.links[0];
+---
+<Base>
+  <div class="bd-container">
+    <section class="page-hero">
+      <div class="page-hero__text">
+        <h1 class="bd-display" style="margin:0;color:var(--ink)">{site.name}</h1>
+        <p class="bd-lead" style="color:var(--body)">Hi there, I'm Ben!</p>
+        <p class="bd-reading" style="max-width:40em">Whenever I'm not procrastinating by watching YouTube tutorials on how to make your own website, I am a PhD student at the LSE Econ Department. Check out my <a href="#research" title="Ben Dahmen - Research">research</a> or my <a href="/cv.html" title="Ben Dahmen - CV">CV</a>, and feel free to get in touch via email while I'm still in that phase of my career where receiving an email is the highlight of my week.</p>
+        <dl class="bd-meta" style="max-width:460px">
+          <div class="bd-meta__item"><dt class="bd-meta__term">Research Interests</dt><dd class="bd-meta__value">Labor Economics, Public Economics</dd></div>
+          <div class="bd-meta__item"><dt class="bd-meta__term">Supervisors</dt><dd class="bd-meta__value">Steve Pischke, Alan Manning, Johannes Spinnewijn</dd></div>
+        </dl>
+        <div class="bd-actions">
+          <a class="bd-btn bd-btn--lg bd-btn--primary" href={`mailto:${site.email}`}><Icon name="mail" size="lg" />{site.email}</a>
+          <a class="bd-btn bd-btn--lg bd-btn--secondary" href={lse.href}>{lse.text}<Icon name="ext" size="sm" /></a>
+        </div>
+      </div>
+      <div class="bd-portrait"><img src="/img/profile.webp" alt="Photo of Ben Dahmen" width="768" height="771" /></div>
+    </section>
+
+    <section class="page-sec" id="research" aria-labelledby="research-h">
+      <div class="page-sec__head"><h2 class="bd-h2" id="research-h">Research</h2></div>
+      {papers.map((p) => {
+        const url = `/research/${p.id}/`;
+        const coauthors = p.data.authors.map((a) => a.name);
+        return (
+          <article class="bd-row">
+            <div class="bd-row__text">
+              <div class="bd-meta-row">
+                {p.data.status && <span class={`bd-status${p.data.status === 'wip' ? ' bd-status--wip' : ''}`}>{statusLabel[p.data.status]}</span>}
+                <span class="bd-eyebrow">{monthYear(p.data.date)}</span>
+              </div>
+              <h3 class="bd-row__title"><a href={url}>{p.data.title}</a></h3>
+              {p.data.subtitle && <p class="bd-row__subtitle">{p.data.subtitle}</p>}
+              <p class="bd-row__byline">{p.data.authors.map((a, i) => <>{i > 0 && (i === coauthors.length - 1 ? ' and ' : ', ')}{a.url && !a.url.startsWith(Astro.site!.origin) ? <a href={a.url}>{a.name}</a> : a.name}</>)}</p>
+              <p class="bd-row__summary">{p.data.description}</p>
+              <div class="bd-row__actions"><PaperLinks links={p.data.links} /></div>
+            </div>
+            <figure class="bd-row__media bd-figure bd-figure--compact">
+              <a class="bd-figure__frame" href={url} aria-label={p.data.title}><img src={p.data.figure.src} alt={p.data.figure.alt} loading="lazy" /></a>
+            </figure>
+          </article>
+        );
+      })}
+    </section>
+  </div>
+
+  {hasDecks && (
+    <section class="bd-band">
+      <div class="bd-container bd-band__inner">
+        <div class="bd-band__text">
+          <p class="bd-eyebrow">LSE School of Public Policy · Class teacher · 2026/27</p>
+          <h2 class="bd-h2-sm" style="color:var(--ink)">PP410 · Public Economics for Public Policy</h2>
+          <p style="max-width:40em;color:var(--muted)">Slides from the classes I teach. They are interactive HTML decks, so they work best on a laptop or tablet. Use the arrow keys to move through them and press <kbd class="bd-kbd">F</kbd> for full screen.</p>
+        </div>
+        <a class="bd-btn bd-btn--dark" href="/teaching/">Teaching<Icon name="right" /></a>
+      </div>
+    </section>
+  )}
+</Base>

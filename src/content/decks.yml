@@ -1,0 +1,55 @@
+# PP410 slide decks listed on /teaching/. One entry per class. Decks themselves live in public/teaching/pp410/.
+- id: class1
+  title: "Externalities"
+  class: 1
+  path: /teaching/pp410/class1-externalities.html
+  image: /img/teaching/externalities.svg
+  description: "Pigouvian taxes, abatement under uncertain costs, and Chay and Greenstone (2005) on air quality and house prices."
+- id: class2
+  title: "Unemployment Insurance"
+  class: 2
+  path: /teaching/pp410/class2-unemployment-insurance.html
+  image: /img/teaching/unemployment-insurance.svg
+  description: "Why insurance has value, the Baily–Chetty formula, Gruber (1997) on consumption smoothing, and Nekoei and Weber (2017) on UI durations."
+- id: class3
+  title: "Adverse Selection"
+  class: 3
+  path: /teaching/pp410/class3-adverse-selection.html
+  image: /img/teaching/adverse-selection.svg
+  description: "Who buys insurance at each price, the Einav–Finkelstein–Cullen framework with subsidies and mandates, and Finkelstein and McGarry (2006) on advantageous selection."
+- id: class4
+  title: "Health Inequality over the Life Cycle"
+  class: 4
+  path: /teaching/pp410/class4-health-inequality.html
+  image: /img/teaching/health-inequality.svg
+  description: "Danesh, Kolstad, Parker and Spinnewijn (2024) on the chronic disease index: when the income gap in health opens up, and how much is biological aging versus health-based sorting."
+- id: class5
+  title: "Retirement Saving and Pension Design"
+  class: 5
+  path: /teaching/pp410/class5-retirement-saving.html
+  image: /img/teaching/retirement-saving.svg
+  description: "Chetty et al. (2014) on active vs passive savers, mandates vs subsidies, and Kolsrud, Landais, Reck and Spinnewijn (2024) on the Baily–Chetty trade-off in Sweden's pension reform."
+- id: class6
+  title: "School Vouchers and Class Quality"
+  class: 6
+  path: /teaching/pp410/class6-vouchers-class-quality.html
+  image: /img/teaching/vouchers-class-quality.svg
+  description: "Budget sets with free public schools vs vouchers and which families gain, and Chetty et al. (2011) on Project STAR: kindergarten class quality, teachers vs peers, and fade-out."
+- id: class7
+  title: "The EITC and Labor Supply"
+  class: 7
+  path: /teaching/pp410/class7-eitc-labor-supply.html
+  image: /img/teaching/eitc-labor-supply.svg
+  description: "Labor supply responses to the EITC, Eissa and Liebman (1996) on TRA86 with diff-in-diff and triple differences, and Kleven's (2020) fifty-year reappraisal."
+- id: class8
+  title: "The Elasticity of Taxable Income"
+  class: 8
+  path: /teaching/pp410/class8-taxable-income.html
+  image: /img/teaching/taxable-income.svg
+  description: "Feldstein (1995) on TRA86 and the threats to his diff-in-diff, mechanical vs actual tax changes, and Kleven and Schultz (2014) on Danish tax reforms."
+- id: class9
+  title: "Tax Design"
+  class: 9
+  path: /teaching/pp410/class9-tax-design.html
+  image: /img/teaching/tax-design.svg
+  description: "The deadweight loss of taxation and why the elasticity of taxable income is a sufficient statistic for it, the Laffer curve and the Rawlsian optimum, and linear and top-bracket Laffer rates."

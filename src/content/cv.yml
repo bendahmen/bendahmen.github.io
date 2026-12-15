@@ -1,0 +1,62 @@
+# Single source for the CV: renders /cv.html (src/pages/cv.astro) and /cv.pdf (scripts/cv-pdf.mjs).
+# Text is Ben's original wording from the old cv.qmd. Keep it verbatim; edit here only.
+name: Ben Dahmen
+contact:
+  website: bendahmen.github.io
+  email: b.a.dahmen@lse.ac.uk
+research_interests: Labor Economics, Public Economics
+
+sections:
+  - title: EDUCATION
+    entries:
+      - title: PhD -- Economics
+        place: London School of Economics
+        date: Sep 2022 --- Now
+        notes:
+          - "Supervisors: Steve Pischke, Alan Manning, Johannes Spinnewijn"
+      - title: MSc -- Economics
+        place: London School of Economics
+        date: Sep 2020 --- Jul 2021
+      - title: BSc -- Economics & Business Economics
+        place: Erasmus University Rotterdam
+        date: Sep 2016 --- Jul 2019
+
+  - title: WORK EXPERIENCE
+    entries:
+      - title: Predoctoral Research Assistant Public Economics
+        place: London School of Economics
+        date: Jul 2021 -- Jun 2022
+      - title: Research Assistant in the Education, Labor and Pensions Sector
+        place: CPB Netherlands Bureau for Economic Policy Analysis
+        date: Sep 2019 -- Mar 2020
+
+  - title: TEACHING
+    entries:
+      - title: London School of Economics
+        items:
+          - text: EC1A3 - Microeconomics I
+            date: 2023/24
+          - text: EC2B3 - Macroeconomics II
+            date: 2023/24 -- 2025/26
+          - text: PP410 - Public Economics for Public Policy
+            date: 2024/25 -- 2026/27
+
+  - title: Awards
+    entries:
+      - title: London School of Economics
+        items:
+          - text: Excellence in Education Award
+            date: 2024/25
+          - text: LSE Class Teacher Award (Highly Commended)
+            date: 2024/25
+          - text: LSE Teaching Bonus Award
+            date: 2023/24
+
+  - title: VOLUNTEER WORK
+    entries:
+      - title: Maths Tutor
+        place: Team Up
+        date: Sep 2021 -- Jul 2022
+      - title: Mentor
+        place: Project Access
+        date: Sep 2022 -- Now

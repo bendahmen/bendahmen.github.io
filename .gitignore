@@ -10,3 +10,8 @@
 # Quarto intermediates
 **/*.quarto_ipynb
 /cv.html
+
+# Astro
+node_modules/
+dist/
+.astro/

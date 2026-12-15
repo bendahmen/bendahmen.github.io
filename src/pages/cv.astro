@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { loadCv, dashes } from '../lib/cv';
+
+const cv = loadCv();
+---
+<Base title="CV" current="cv">
+  <div class="bd-container">
+    <div class="cv">
+      <div class="cv-head">
+        <h1 class="bd-h1">CV</h1>
+        <a class="bd-btn bd-btn--primary" href="/cv.pdf"><Icon name="download" />CV (PDF)</a>
+      </div>
+      {cv.sections.map((s, i) => (
+        <section class={`cv-section${i === 0 ? ' bd-section--strong' : ''}`}>
+          <h2 class="bd-label">{s.title}</h2>
+          <div class="bd-entries">
+            {s.entries.map((e) => (
+              <div class="bd-entry">
+                <div class="bd-entry__main">
+                  <p class="bd-entry__title">{dashes(e.title)}</p>
+                  {e.place && <p class="bd-entry__place">{e.place}</p>}
+                  {e.notes?.map((n) => <p class="bd-entry__note">{n}</p>)}
+                  {e.items && (
+                    <ul class="bd-list">
+                      {e.items.map((it) => <li class="bd-list__item"><span class="bd-list__main">{it.text}</span>{it.date && <span class="bd-list__meta">{dashes(it.date)}</span>}</li>)}
+                    </ul>
+                  )}
+                </div>
+                {e.date && <p class="bd-entry__date">{dashes(e.date)}</p>}
+              </div>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  </div>
+</Base>

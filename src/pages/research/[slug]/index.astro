@@ -1,0 +1,41 @@
+---
+import 'katex/dist/katex.min.css';
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+import PaperLinks from '../../../components/PaperLinks.astro';
+import { render } from 'astro:content';
+import { getPapers, statusLabel, monthYear, type Paper } from '../../../lib/papers';
+
+export async function getStaticPaths() {
+  const papers = await getPapers();
+  return papers.map((paper, i) => ({ params: { slug: paper.id }, props: { paper, next: papers[(i + 1) % papers.length] } }));
+}
+interface Props { paper: Paper; next: Paper }
+const { paper, next } = Astro.props;
+const { Content } = await render(paper);
+const d = paper.data;
+---
+<Base title={d.title} description={d.description}>
+  <div class="bd-container">
+    <section class="page-head">
+      <a class="bd-link bd-link--back" href="/#research"><Icon name="left" />Research</a>
+      <div class="bd-meta-row">
+        {d.status && <span class={`bd-status${d.status === 'wip' ? ' bd-status--wip' : ''}`}>{statusLabel[d.status]}</span>}
+        <span class="bd-eyebrow">{monthYear(d.date)}</span>
+      </div>
+      <h1 class="bd-title">{d.title}</h1>
+      {d.subtitle && <p class="bd-subtitle">{d.subtitle}</p>}
+      <p class="bd-row__byline">{d.authors.map((a, i) => <>{i > 0 && (i === d.authors.length - 1 ? ' and ' : ', ')}{a.url ? <a href={a.url}>{a.name}</a> : a.name}{a.affiliation && ` (${a.affiliation})`}</>)}</p>
+      {d.links.length > 0 && <div class="bd-actions"><PaperLinks links={d.links} size="lg" /></div>}
+    </section>
+    <div class="page-body">
+      <Content />
+      {next.id !== paper.id && (
+        <nav class="bd-pager" aria-label="More research">
+          <a class="bd-link bd-link--back" href="/#research"><Icon name="left" />Research</a>
+          <a class="bd-pager__next" href={`/research/${next.id}/`}><span class="bd-pager__label">Next</span><span class="bd-pager__title">{next.data.title}</span></a>
+        </nav>
+      )}
+    </div>
+  </div>
+</Base>

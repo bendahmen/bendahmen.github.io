@@ -1,0 +1,57 @@
+---
+import '../styles/tokens.css';
+import '../styles/bundle.css';
+import '../styles/site.css';
+import Icon from '../components/Icon.astro';
+import { site } from '../site';
+
+interface Props { title?: string; description?: string; current?: 'teaching' | 'cv' }
+const { title, description = site.description, current } = Astro.props;
+const pageTitle = title ? `${title} · ${site.name}` : site.name;
+const nav = [
+  { key: 'teaching', text: 'Teaching', href: '/teaching/' },
+  { key: 'cv', text: 'CV', href: '/cv.html' },
+];
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{pageTitle}</title>
+  <meta name="description" content={description} />
+  <meta property="og:title" content={pageTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
+  <meta name="twitter:card" content="summary" />
+  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+  {site.goatcounter && <script is:inline data-goatcounter={`https://${site.goatcounter}.goatcounter.com/count`} async src="//gc.zgo.at/count.js"></script>}
+</head>
+<body class="bd">
+  <header class="bd-header">
+    <div class="bd-container bd-header__inner">
+      <a class="bd-brand" href="/">
+        <span class="bd-brand__name">{site.name}</span>
+        <span class="bd-brand__sub">{site.tagline}</span>
+      </a>
+      <nav class="bd-nav" aria-label="Main">
+        {nav.map((n) => <a class="bd-nav__link" href={n.href} aria-current={current === n.key ? 'page' : undefined}>{n.text}</a>)}
+        <a class="bd-pill bd-pill--header" href={`mailto:${site.email}`}><Icon name="mail" />Email</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <slot />
+  </main>
+  <footer class="bd-footer">
+    <div class="bd-container bd-footer__inner">
+      <p class="bd-footer__text">{site.footer}</p>
+      <nav class="bd-footer__nav" aria-label="Elsewhere">
+        <a class="bd-footer__link" href={`mailto:${site.email}`}>Email</a>
+        {site.links.map((l) => <a class="bd-footer__link" href={l.href}>{l.footer ?? l.text}</a>)}
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

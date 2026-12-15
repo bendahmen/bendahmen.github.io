@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { getCollection } from 'astro:content';
+
+const decks = (await getCollection('decks')).sort((a, b) => a.data.class - b.data.class);
+---
+<Base title="Teaching" current="teaching" description="Slides from the classes I teach.">
+  <div class="bd-container">
+    <section class="page-head">
+      <h1 class="bd-h1">Teaching</h1>
+      <p class="bd-reading teaching-intro">Slides from the classes I teach. They are interactive HTML decks, so they work best on a laptop or tablet. Use the arrow keys to move through them and press <kbd class="bd-kbd">F</kbd> for full screen.</p>
+    </section>
+    <section class="page-sec">
+      <div class="bd-section--strong" style="margin-bottom:var(--space-8)">
+        <h2 class="bd-h2-sm" style="margin:0;color:var(--ink)">PP410 · Public Economics for Public Policy</h2>
+        <p class="bd-eyebrow" style="margin:var(--space-2) 0 0">LSE School of Public Policy · Class teacher · 2026/27</p>
+      </div>
+      <div class="bd-grid" style="--bd-grid-min: 300px; --bd-grid-gap: 24px">
+        {decks.map((d) => (
+          <a class="bd-deck" href={d.data.path} aria-label={`Class ${d.data.class}, ${d.data.title}: open slides`}>
+            <div class="bd-deck__thumb"><img src={d.data.image} alt="" loading="lazy" /></div>
+            <div class="bd-deck__body">
+              <p class="bd-deck__num">Class {String(d.data.class).padStart(2, '0')}</p>
+              <h3 class="bd-deck__title">{d.data.title}</h3>
+              <p class="bd-deck__text">{d.data.description}</p>
+              <span class="bd-deck__cta">Open slides<Icon name="ext" size="sm" /></span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</Base>
