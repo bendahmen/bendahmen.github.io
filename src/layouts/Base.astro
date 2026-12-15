@@ -5,10 +5,12 @@ import '../styles/site.css';
 import Icon from '../components/Icon.astro';
 import { site } from '../site';
 
-interface Props { title?: string; description?: string; current?: 'teaching' | 'cv' }
+interface Props { title?: string; description?: string; current?: 'research' | 'teaching' | 'cv' }
 const { title, description = site.description, current } = Astro.props;
 const pageTitle = title ? `${title} · ${site.name}` : site.name;
 const nav = [
+  // Research lives on Home; this link scrolls there from any page.
+  { key: 'research', text: 'Research', href: '/#research' },
   { key: 'teaching', text: 'Teaching', href: '/teaching/' },
   { key: 'cv', text: 'CV', href: '/cv.html' },
 ];
