@@ -1,0 +1,76 @@
+/* Ben Dahmen site — generated from tokens.json */
+:root, [data-theme="light"] {
+  --ink: #14191f;
+  --body: #31363d;
+  --muted: #5a616a;
+  --page: #ffffff;
+  --surface: #f5f7f9;
+  --line-faint: #edeff2;
+  --line: #e0e3e8;
+  --line-strong: #cdd1d8;
+  --blue: #1d5caa;
+  --blue-dark: #124686;
+  --blue-tint: #ebf2fa;
+  --blue-grid: #d6e1ee;
+  --orange: #b0540e;
+  --axis: #8c939b;
+  --on-accent: #ffffff;
+  --focus: var(--blue);
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-14: 56px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 14px;
+  --radius-2xl: 16px;
+  --radius-pill: 999px;
+  --container-max: 1200px;
+  --gutter-min: 20px;
+  --gutter-max: 40px;
+  --measure: 760px;
+  --side-label: 220px;
+  --header-height: 72px;
+  --touch-target: 44px;
+  --rule: 1px;
+  --rule-strong: 2px;
+  --chart-ratio: 16 / 9;
+  --chart-ratio-tile: 16 / 10;
+  --diagram-ratio: 240 / 110;
+  --graph-paper: 28px;
+  --font-sans: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+.bd-display { font-family: var(--font-sans); font-size: 84px; line-height: 0.98; font-weight: 700; letter-spacing: -0.035em; }
+.bd-title { font-family: var(--font-sans); font-size: 68px; line-height: 1.02; font-weight: 700; letter-spacing: -0.035em; }
+.bd-h1 { font-family: var(--font-sans); font-size: 64px; line-height: 1.05; font-weight: 700; letter-spacing: -0.03em; }
+.bd-number { font-family: var(--font-sans); font-size: 56px; line-height: 1; font-weight: 700; letter-spacing: -0.03em; }
+.bd-h2-lg { font-family: var(--font-sans); font-size: 36px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; }
+.bd-h2 { font-family: var(--font-sans); font-size: 32px; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; }
+.bd-h2-sm { font-family: var(--font-sans); font-size: 28px; line-height: 1.25; font-weight: 700; letter-spacing: -0.02em; }
+.bd-h3 { font-family: var(--font-sans); font-size: 24px; line-height: 1.25; font-weight: 700; letter-spacing: -0.015em; }
+.bd-h4 { font-family: var(--font-sans); font-size: 22px; line-height: 1.3; font-weight: 700; letter-spacing: -0.01em; }
+.bd-h5 { font-family: var(--font-sans); font-size: 20px; line-height: 1.3; font-weight: 700; }
+.bd-lead { font-family: var(--font-sans); font-size: 24px; line-height: 1.45; font-weight: 400; }
+.bd-subtitle { font-family: var(--font-sans); font-size: 22px; line-height: 1.45; font-weight: 400; }
+.bd-intro { font-family: var(--font-sans); font-size: 20px; line-height: 1.5; font-weight: 400; }
+.bd-reading { font-family: var(--font-sans); font-size: 18px; line-height: 1.7; font-weight: 400; }
+.bd-body { font-family: var(--font-sans); font-size: 17px; line-height: 1.6; font-weight: 400; }
+.bd-body-sm { font-family: var(--font-sans); font-size: 16px; line-height: 1.6; font-weight: 400; }
+.bd-ui { font-family: var(--font-sans); font-size: 15px; line-height: 1.5; font-weight: 500; }
+.bd-small { font-family: var(--font-sans); font-size: 14px; line-height: 1.55; font-weight: 400; }
+.bd-label { font-family: var(--font-mono); font-size: 12px; line-height: 1.6; font-weight: 500; letter-spacing: 0.08em; }
+.bd-date { font-family: var(--font-mono); font-size: 13px; line-height: 1.6; font-weight: 400; }
+.bd-num { font-family: var(--font-mono); font-size: 14px; line-height: 1.45; font-weight: 400; }

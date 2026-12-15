@@ -1,0 +1,105 @@
+# Builds, tests and publishes the site (#14, #20).
+# Every push and pull request builds and checks the site and uploads it as the "site"
+# artifact (download it and open with any static server, e.g. `npx serve site`, to preview).
+# Pushes to master (and manual runs on master) then deploy it to GitHub Pages.
+# Needs Settings -> Pages -> Source set to "GitHub Actions". Switch it just before merging the
+# cutover; if the first deploy fails because it wasn't switched yet, switch it and re-run this
+# workflow on master (Actions -> Site -> Run workflow). The old gh-pages branch is no longer
+# published but kept as a rollback.
+# Build steps are our own rather than withastro/action because the build needs TeX Live and the
+# post-build deck and CV steps.
+name: Site
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master, claude/project-thread-krccsl]
+  pull_request:
+    branches: [master, claude/project-thread-krccsl]
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    concurrency:
+      group: site-build-${{ github.ref }}
+      cancel-in-progress: false
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+
+      - name: Set up Node
+        uses: actions/setup-node@v5
+        with:
+          # pinned (matches package.json engines) so a new Node release can't change the build unannounced; bump deliberately
+          node-version: '22.23.5'
+          cache: npm
+
+      # pdflatex + latexmk for the CV PDF, poppler-utils (pdftotext) for its test.
+      - name: Install TeX Live
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends \
+            latexmk texlive-latex-base texlive-latex-recommended texlive-latex-extra \
+            texlive-fonts-recommended poppler-utils
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type check
+        run: npm run check
+
+      - name: Test
+        run: npm test
+
+      # astro build, then deck back links, then dist/cv.pdf
+      - name: Build site
+        run: npm run build
+
+      - name: Check built site has cv.pdf and deck back links
+        run: |
+          test -s dist/cv.pdf || { echo "::error::dist/cv.pdf missing"; exit 1; }
+          missing=$(grep -L deck-back-button dist/teaching/*/*.html || true)
+          [ -z "$missing" ] || { echo "::error::decks without back link: $missing"; exit 1; }
+
+      # every URL of the old Quarto site (tests/old-urls.txt) must still be served (#19)
+      - name: Check old URLs still resolve
+        run: npm run check:urls
+
+      # no Google Analytics or cookie banner; the GoatCounter tag on every page once its code is set (#18)
+      - name: Check analytics
+        run: npm run check:analytics
+
+      - name: Upload built site
+        uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: dist/
+          if-no-files-found: error
+
+      - name: Upload Pages artifact
+        if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist/
+
+  deploy:
+    needs: build-test
+    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    # one deploy at a time; a newer push waits rather than cancelling one in flight
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

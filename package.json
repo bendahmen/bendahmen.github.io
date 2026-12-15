@@ -1,0 +1,31 @@
+{
+  "name": "bendahmen-site",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && python3 scripts/deck-back-button.py && node scripts/cv-pdf.mjs",
+    "build:site": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "node --test tests/*.test.mjs",
+    "check:urls": "node scripts/check-urls.mjs dist tests/old-urls.txt",
+    "check:analytics": "node scripts/check-analytics.mjs dist"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "7.4.0",
+    "astro": "7.5.1",
+    "katex": "0.19.1",
+    "rehype-katex": "7.0.1",
+    "remark-math": "6.0.0",
+    "yaml": "2.9.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@types/node": "22.20.8",
+    "typescript": "6.0.3"
+  }
+}
