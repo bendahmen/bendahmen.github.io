@@ -15,7 +15,7 @@ const { paper, next } = Astro.props;
 const { Content } = await render(paper);
 const d = paper.data;
 ---
-<Base title={d.title} description={d.description}>
+<Base title={d.title} description={d.description} current="research">
   <div class="bd-container">
     <section class="page-head">
       <a class="bd-link bd-link--back" href="/#research"><Icon name="left" />Research</a>
