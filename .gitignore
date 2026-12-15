@@ -3,13 +3,7 @@
 .RData
 .Ruserdata
 
-/.quarto/
-/_site/
 .DS_Store
-
-# Quarto intermediates
-**/*.quarto_ipynb
-/cv.html
 
 # Astro
 node_modules/
