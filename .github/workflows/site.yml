@@ -1,26 +1,27 @@
-# Builds and tests the new Astro site. Deploys nothing: the Quarto publish workflow
-# (publish.yml) keeps serving the live site from master until cutover (#20).
-# The built site is uploaded as the "site" artifact; download it and open with any
-# static server (e.g. `npx serve site`) to preview.
-name: Site CI
+# Builds, tests and publishes the site (#14, #20).
+# Every push and pull request builds and checks the site and uploads it as the "site"
+# artifact (download it and open with any static server, e.g. `npx serve site`, to preview).
+# Pushes to master (and manual runs on master) then deploy it to GitHub Pages.
+# Needs Settings -> Pages -> Source set to "GitHub Actions". The old gh-pages branch is
+# no longer published but kept as a rollback.
+name: Site
 
 on:
   workflow_dispatch:
   push:
-    branches: claude/project-thread-krccsl
+    branches: [master, claude/project-thread-krccsl]
   pull_request:
-    branches: claude/project-thread-krccsl
+    branches: [master, claude/project-thread-krccsl]
 
 permissions:
   contents: read
 
-concurrency:
-  group: site-ci-${{ github.ref }}
-  cancel-in-progress: false
-
 jobs:
   build-test:
     runs-on: ubuntu-latest
+    concurrency:
+      group: site-build-${{ github.ref }}
+      cancel-in-progress: false
     steps:
       - name: Check out repository
         uses: actions/checkout@v5
@@ -63,9 +64,38 @@ jobs:
       - name: Check old URLs still resolve
         run: npm run check:urls
 
+      # no Google Analytics or cookie banner; the GoatCounter tag on every page once its code is set (#18)
+      - name: Check analytics
+        run: npm run check:analytics
+
       - name: Upload built site
         uses: actions/upload-artifact@v4
         with:
           name: site
           path: dist/
           if-no-files-found: error
+
+      - name: Upload Pages artifact
+        if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist/
+
+  deploy:
+    needs: build-test
+    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    # one deploy at a time; a newer push waits rather than cancelling one in flight
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
