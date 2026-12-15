@@ -21,6 +21,7 @@ const htmlFiles = (dir) => readdirSync(dir, { recursive: true, withFileTypes: tr
 // Decks under teaching/<course>/ are rendered elsewhere; redirect pages show nothing.
 const needsCounter = (file, html) => !/^teaching\/[^/]+\//.test(file) && !/http-equiv="refresh"/i.test(html);
 
+/** Problems as "<file>: <what>", one per page and kind; empty when the site is clean. */
 export function analyticsProblems(dist, code) {
   const problems = [];
   for (const file of htmlFiles(dist)) {
@@ -35,6 +36,7 @@ export function analyticsProblems(dist, code) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const dist = process.argv[2] ?? 'dist';
+  // an explicit '' argument means "no code"; only a missing argument falls back to src/site.ts
   const code = process.argv.length > 3 ? process.argv[3] : (await import('../src/site.ts')).site.goatcounter;
   const problems = analyticsProblems(dist, code);
   for (const p of problems) console.error(`::error::${p}`);

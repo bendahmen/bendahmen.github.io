@@ -2,8 +2,12 @@
 # Every push and pull request builds and checks the site and uploads it as the "site"
 # artifact (download it and open with any static server, e.g. `npx serve site`, to preview).
 # Pushes to master (and manual runs on master) then deploy it to GitHub Pages.
-# Needs Settings -> Pages -> Source set to "GitHub Actions". The old gh-pages branch is
-# no longer published but kept as a rollback.
+# Needs Settings -> Pages -> Source set to "GitHub Actions". Switch it just before merging the
+# cutover; if the first deploy fails because it wasn't switched yet, switch it and re-run this
+# workflow on master (Actions -> Site -> Run workflow). The old gh-pages branch is no longer
+# published but kept as a rollback.
+# Build steps are our own rather than withastro/action because the build needs TeX Live and the
+# post-build deck and CV steps.
 name: Site
 
 on:
