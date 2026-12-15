@@ -59,6 +59,10 @@ jobs:
           missing=$(grep -L deck-back-button dist/teaching/*/*.html || true)
           [ -z "$missing" ] || { echo "::error::decks without back link: $missing"; exit 1; }
 
+      # every URL of the old Quarto site (tests/old-urls.txt) must still be served (#19)
+      - name: Check old URLs still resolve
+        run: npm run check:urls
+
       - name: Upload built site
         uses: actions/upload-artifact@v4
         with:
